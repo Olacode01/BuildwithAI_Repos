@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Budget Tracker</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f0fff4; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 40px 20px; }
+    .container { background: white; border-radius: 16px; padding: 32px; max-width: 600px; width: 100%; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    .back { display: inline-block; margin-bottom: 20px; font-size: 13px; color: #16a34a; text-decoration: none; font-weight: bold; }
+    .back:hover { text-decoration: underline; }
+    h1 { font-size: 24px; color: #16a34a; margin-bottom: 8px; }
+    p.subtitle { color: #666; font-size: 14px; margin-bottom: 24px; }
+    .budget-row { display: flex; gap: 10px; margin-bottom: 24px; align-items: center; }
+    .budget-row label { font-size: 14px; color: #666; white-space: nowrap; }
+    .budget-row input { flex: 1; padding: 12px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 14px; font-family: Arial, sans-serif; }
+    .budget-row input:focus { outline: none; border-color: #16a34a; }
+    .input-row { display: flex; gap: 10px; margin-bottom: 16px; }
+    input[type="text"], input[type="number"] { padding: 12px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 14px; transition: border 0.2s; font-family: Arial, sans-serif; }
+    input[type="text"] { flex: 2; }
+    input[type="number"] { flex: 1; }
+    input:focus { outline: none; border-color: #16a34a; }
+    button.add-btn { padding: 12px 20px; background: #16a34a; color: white; border: none; border-radius: 10px; font-size: 14px; font-weight: bold; cursor: pointer; transition: background 0.2s; white-space: nowrap; }
+    button.add-btn:hover { background: #15803d; }
+    .expense-list { list-style: none; margin-bottom: 20px; }
+    .expense-list li { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #f0fff4; border-radius: 8px; margin-bottom: 8px; font-size: 14px; }
+    .expense-list li .name { color: #333; }
+    .expense-list li .amount { font-weight: bold; color: #16a34a; }
+    .expense-list li .delete { background: none; border: none; color: #ef4444; cursor: pointer; font-size: 16px; padding: 0 4px; }
+    .summary { border-top: 2px solid #e0e0e0; padding-top: 16px; margin-top: 8px; }
+    .summary-row { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 8px; }
+    .summary-row.total { font-weight: bold; font-size: 17px; color: #333; }
+    .warning { margin-top: 16px; padding: 14px; border-radius: 10px; font-size: 14px; font-weight: bold; text-align: center; display: none; }
+    .warning.over { background: #fef2f2; color: #dc2626; display: block; }
+    .warning.under { background: #f0fff4; color: #16a34a; display: block; }
+    .empty { text-align: center; color: #aaa; font-size: 14px; padding: 20px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="../index.html">← Back to all projects</a>
+    <h1>Student Budget Tracker</h1>
+    <p class="subtitle">Track your expenses and stay on top of your money.</p>
+    <div class="budget-row">
+      <label>Monthly budget (£)</label>
+      <input type="number" id="budget" placeholder="e.g. 500" min="0">
+    </div>
+    <div class="input-row">
+      <input type="text" id="expenseName" placeholder="Expense name e.g. Groceries">
+      <input type="number" id="expenseAmount" placeholder="£ Amount" min="0">
+      <button class="add-btn" onclick="addExpense()">Add</button>
+    </div>
+    <ul class="expense-list" id="expenseList">
+      <li class="empty">No expenses added yet.</li>
+    </ul>
+    <div class="summary">
+      <div class="summary-row"><span>Total spent</span><span id="totalSpent">£0.00</span></div>
+      <div class="summary-row total"><span>Budget remaining</span><span id="remaining">£0.00</span></div>
+    </div>
+    <div class="warning" id="warning"></div>
+  </div>
+
+  <script>
+    let expenses = [];
+    function addExpense() {
+      const name = document.getElementById("expenseName").value.trim();
+      const amount = parseFloat(document.getElementById("expenseAmount").value);
+      if (!name || isNaN(amount) || amount <= 0) { alert("Please enter a valid expense name and amount."); return; }
+      expenses.push({ name, amount, id: Date.now() });
+      document.getElementById("expenseName").value = "";
+      document.getElementById("expenseAmount").value = "";
+      renderExpenses();
+    }
+    function deleteExpense(id) { expenses = expenses.filter(e => e.id !== id); renderExpenses(); }
+    function renderExpenses() {
+      const list = document.getElementById("expenseList");
+      const budget = parseFloat(document.getElementById("budget").value) || 0;
+      const total = expenses.reduce((sum, e) => sum + e.amount, 0);
+      const remaining = budget - total;
+      list.innerHTML = "";
+      if (expenses.length === 0) { list.innerHTML = '<li class="empty">No expenses added yet.</li>'; }
+      else { expenses.forEach(e => { const li = document.createElement("li"); li.innerHTML = `<span class="name">${e.name}</span><span class="amount">£${e.amount.toFixed(2)}</span><button class="delete" onclick="deleteExpense(${e.id})">✕</button>`; list.appendChild(li); }); }
+      document.getElementById("totalSpent").textContent = `£${total.toFixed(2)}`;
+      document.getElementById("remaining").textContent = `£${remaining.toFixed(2)}`;
+      const warning = document.getElementById("warning");
+      if (budget > 0 && total > budget) { warning.textContent = `⚠️ You are £${(total - budget).toFixed(2)} over your budget!`; warning.className = "warning over"; }
+      else if (budget > 0 && total <= budget) { warning.textContent = `You are within your budget. Great job!`; warning.className = "warning under"; }
+      else { warning.className = "warning"; }
+    }
+    document.getElementById("budget").addEventListener("input", renderExpenses);
+  </script>
+</body>
+</html>

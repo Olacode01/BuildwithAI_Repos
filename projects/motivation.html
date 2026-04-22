@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Motivation Generator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #fff7ed; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; flex-direction: column; }
+    .back { align-self: flex-start; margin-bottom: 20px; font-size: 13px; color: #ea580c; text-decoration: none; font-weight: bold; max-width: 500px; width: 100%; }
+    .back:hover { text-decoration: underline; }
+    .container { background: white; border-radius: 20px; padding: 40px 32px; max-width: 500px; width: 100%; box-shadow: 0 4px 20px rgba(0,0,0,0.1); text-align: center; }
+    h1 { font-size: 22px; color: #ea580c; margin-bottom: 8px; }
+    p.subtitle { color: #888; font-size: 14px; margin-bottom: 32px; }
+    .quote-box { background: #fff7ed; border-left: 4px solid #ea580c; border-radius: 12px; padding: 24px 20px; margin-bottom: 32px; min-height: 120px; display: flex; flex-direction: column; justify-content: center; transition: all 0.4s; }
+    .quote-text { font-size: 18px; font-weight: bold; color: #333; line-height: 1.6; margin-bottom: 12px; font-style: italic; }
+    .quote-author { font-size: 13px; color: #888; }
+    .category-badge { display: inline-block; background: #ffedd5; color: #ea580c; font-size: 11px; font-weight: bold; padding: 4px 12px; border-radius: 20px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.05em; }
+    button { padding: 16px 32px; background: #ea580c; color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; transition: all 0.2s; width: 100%; margin-bottom: 12px; }
+    button:hover { background: #c2410c; transform: translateY(-2px); }
+    button:active { transform: translateY(0); }
+    .btn-copy { background: white; color: #ea580c; border: 2px solid #ea580c; }
+    .btn-copy:hover { background: #fff7ed; transform: translateY(-2px); }
+    .counter { font-size: 12px; color: #aaa; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <a class="back" href="../index.html">← Back to all projects</a>
+  <div class="container">
+    <h1>Random Motivation Generator</h1>
+    <p class="subtitle">Need a boost? Hit the button.</p>
+    <div class="category-badge" id="category">Tech & Career</div>
+    <div class="quote-box">
+      <div class="quote-text" id="quoteText">"The best way to predict the future is to create it."</div>
+      <div class="quote-author" id="quoteAuthor">— Abraham Lincoln</div>
+    </div>
+    <button onclick="newQuote()">Give me motivation ⚡</button>
+    <button class="btn-copy" onclick="copyQuote()">Copy quote</button>
+    <div class="counter" id="counter">Quote 1 of 20</div>
+  </div>
+
+  <script>
+    const quotes = [
+      { text: "The best way to predict the future is to create it.", author: "Abraham Lincoln", category: "Vision" },
+      { text: "It does not matter how slowly you go as long as you do not stop.", author: "Confucius", category: "Persistence" },
+      { text: "Your limitation — it is only your imagination.", author: "Unknown", category: "Mindset" },
+      { text: "Push yourself, because no one else is going to do it for you.", author: "Unknown", category: "Discipline" },
+      { text: "Great things never come from comfort zones.", author: "Unknown", category: "Growth" },
+      { text: "Dream it. Wish it. Do it.", author: "Unknown", category: "Action" },
+      { text: "Success doesn't just find you. You have to go out and get it.", author: "Unknown", category: "Hustle" },
+      { text: "The harder you work for something, the greater you will feel when you achieve it.", author: "Unknown", category: "Work Ethic" },
+      { text: "Don't stop when you're tired. Stop when you're done.", author: "Unknown", category: "Persistence" },
+      { text: "Wake up with determination. Go to bed with satisfaction.", author: "Unknown", category: "Daily Habits" },
+      { text: "Do something today that your future self will thank you for.", author: "Unknown", category: "Future" },
+      { text: "Little things make big days.", author: "Unknown", category: "Progress" },
+      { text: "It's going to be hard, but hard does not mean impossible.", author: "Unknown", category: "Resilience" },
+      { text: "Don't wait for opportunity. Create it.", author: "Unknown", category: "Action" },
+      { text: "Sometimes we're tested not to show our weaknesses, but to discover our strengths.", author: "Unknown", category: "Strength" },
+      { text: "The key to success is to focus on goals, not obstacles.", author: "Unknown", category: "Focus" },
+      { text: "Dream bigger. Do bigger.", author: "Unknown", category: "Ambition" },
+      { text: "You are never too old to set another goal or to dream a new dream.", author: "C.S. Lewis", category: "Dreams" },
+      { text: "Believe you can and you're halfway there.", author: "Theodore Roosevelt", category: "Belief" },
+      { text: "The only way to do great work is to love what you do.", author: "Steve Jobs", category: "Tech & Career" },
+    ];
+
+    let currentIndex = 0;
+    let shown = [0];
+
+    function newQuote() {
+      let next;
+      do { next = Math.floor(Math.random() * quotes.length); } while (next === currentIndex);
+      currentIndex = next;
+      if (!shown.includes(next)) shown.push(next);
+      const q = quotes[currentIndex];
+      document.getElementById("quoteText").textContent = `"${q.text}"`;
+      document.getElementById("quoteAuthor").textContent = `— ${q.author}`;
+      document.getElementById("category").textContent = q.category;
+      document.getElementById("counter").textContent = `Quote ${shown.length} of ${quotes.length}`;
+    }
+
+    function copyQuote() {
+      const text = `"${quotes[currentIndex].text}" — ${quotes[currentIndex].author}`;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('.btn-copy');
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy quote', 2000);
+      });
+    }
+  </script>
+</body>
+</html>

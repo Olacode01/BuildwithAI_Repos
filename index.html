@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build with AI — Project Hub</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #0a0a1a; min-height: 100vh; padding: 40px 20px; color: white; }
+    .header { text-align: center; margin-bottom: 48px; }
+    .badge { display: inline-block; background: rgba(124,106,255,0.2); color: #a78bfa; border: 1px solid rgba(124,106,255,0.3); padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: bold; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; }
+    h1 { font-size: 40px; font-weight: 800; margin-bottom: 12px; color: white; }
+    h1 span { color: #a78bfa; }
+    .subtitle { color: #888; font-size: 16px; max-width: 500px; margin: 0 auto; line-height: 1.6; }
+    .section-title { text-align: center; font-size: 12px; font-weight: bold; letter-spacing: 0.1em; text-transform: uppercase; color: #444; margin: 40px auto 20px; max-width: 960px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 960px; margin: 0 auto; }
+    .card { background: #111128; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 28px; text-decoration: none; color: white; transition: all 0.2s; display: block; }
+    .card:hover { border-color: rgba(124,106,255,0.4); transform: translateY(-4px); background: #151530; }
+    .card-icon { font-size: 36px; margin-bottom: 16px; }
+    .card-level { font-size: 11px; font-weight: bold; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+    .beginner { color: #34d399; }
+    .intermediate { color: #f59e0b; }
+    .ai { color: #a78bfa; }
+    .card-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .card-desc { font-size: 13px; color: #888; line-height: 1.6; margin-bottom: 16px; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 11px; padding: 3px 10px; border-radius: 20px; background: rgba(255,255,255,0.06); color: #aaa; border: 1px solid rgba(255,255,255,0.08); }
+    .card-arrow { margin-top: 20px; font-size: 13px; color: #a78bfa; font-weight: bold; }
+    .footer { text-align: center; margin-top: 60px; color: #444; font-size: 13px; }
+    .footer span { color: #a78bfa; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="badge">Build with AI — April 24, 2026</div>
+    <h1>Build with <span>AI</span></h1>
+    <p class="subtitle">Pick a project, open it in your browser, and start building. Every project is beginner friendly.</p>
+  </div>
+
+  <div class="section-title">Beginner Projects — No API needed</div>
+  <div class="grid">
+    <a class="card" href="projects/budget.html">
+      <div class="card-icon">💰</div>
+      <div class="card-level beginner">Beginner</div>
+      <div class="card-title">Student Budget Tracker</div>
+      <div class="card-desc">Track your monthly expenses, set a budget, and get a warning when you overspend.</div>
+      <div class="card-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+      <div class="card-arrow">Open project →</div>
+    </a>
+    <a class="card" href="projects/motivation.html">
+      <div class="card-icon">⚡</div>
+      <div class="card-level beginner">Beginner</div>
+      <div class="card-title">Random Motivation Generator</div>
+      <div class="card-desc">Click a button and get a random motivational quote to keep you going through your studies.</div>
+      <div class="card-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+      <div class="card-arrow">Open project →</div>
+    </a>
+  </div>
+
+  <div class="section-title">AI Projects — Bring your OpenAI API key</div>
+  <div class="grid">
+    <a class="card" href="projects/studybuddy.html">
+      <div class="card-icon">🤖</div>
+      <div class="card-level ai">AI + Intermediate</div>
+      <div class="card-title">AI Study Buddy</div>
+      <div class="card-desc">Ask any question and get a simple, clear explanation powered by AI.</div>
+      <div class="card-tags"><span class="tag">HTML</span><span class="tag">JavaScript</span><span class="tag">OpenAI API</span></div>
+      <div class="card-arrow">Open project →</div>
+    </a>
+    <a class="card" href="projects/cvgenerator.html">
+      <div class="card-icon">📄</div>
+      <div class="card-level ai">AI + Intermediate</div>
+      <div class="card-title">AI CV Generator</div>
+      <div class="card-desc">Paste a job description and let AI write your CV bullet points and cover letter instantly.</div>
+      <div class="card-tags"><span class="tag">HTML</span><span class="tag">JavaScript</span><span class="tag">OpenAI API</span></div>
+      <div class="card-arrow">Open project →</div>
+    </a>
+    <a class="card" href="projects/voice.html">
+      <div class="card-icon">🎙️</div>
+      <div class="card-level ai">AI + Advanced</div>
+      <div class="card-title">Voice AI Assistant</div>
+      <div class="card-desc">Speak to your browser and get an AI response. Built with the Web Speech API and OpenAI.</div>
+      <div class="card-tags"><span class="tag">HTML</span><span class="tag">JavaScript</span><span class="tag">Speech API</span><span class="tag">OpenAI</span></div>
+      <div class="card-arrow">Open project →</div>
+    </a>
+  </div>
+
+  <div class="footer">
+    Built at <span>Build with AI</span> · University of Hertfordshire · April 24, 2026
+  </div>
+
+</body>
+</html>
